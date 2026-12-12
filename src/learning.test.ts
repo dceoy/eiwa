@@ -89,6 +89,24 @@ describe("wordbook", () => {
         schemaVersion: 1,
         words: [{ ...word, dictionary: [{ ...word.dictionary[0], pos: null }] }],
       },
+      {
+        schemaVersion: 1,
+        words: [
+          {
+            ...word,
+            dictionary: [{ ...word.dictionary[0], pronunciation: null as unknown as never }],
+          },
+        ],
+      },
+      {
+        schemaVersion: 1,
+        words: [
+          {
+            ...word,
+            dictionary: [{ ...word.dictionary[0], match: null as unknown as never }],
+          },
+        ],
+      },
     ]) {
       expect(() => parseWordbook(JSON.stringify(value))).toThrow();
     }

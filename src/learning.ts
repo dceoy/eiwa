@@ -63,6 +63,31 @@ function strings(value: unknown): value is string[] {
 function safeLink(value: unknown): boolean {
   return value === undefined || (typeof value === "string" && HTTP_URL_RE.test(value));
 }
+function pronunciationOk(value: unknown): boolean {
+  if (value === undefined) {
+    return true;
+  }
+  if (typeof value !== "object" || value === null) {
+    return false;
+  }
+  const pronunciation = value as { kana?: unknown; audioText?: unknown };
+  return [pronunciation.kana, pronunciation.audioText].every(
+    (v) => v === undefined || typeof v === "string",
+  );
+}
+function matchOk(value: unknown): boolean {
+  if (value === undefined) {
+    return true;
+  }
+  if (typeof value !== "object" || value === null) {
+    return false;
+  }
+  const match = value as { kind?: unknown; query?: unknown };
+  return (
+    ["inflection", "prefix", "partial"].includes(match.kind as string) &&
+    typeof match.query === "string"
+  );
+}
 /** Imports are untrusted files: validate every field consumed by ResultView. */
 function isEntry(value: unknown): value is DictionaryEntry {
   if (validateDictionaryEntry(value, "entry").length) {
@@ -91,16 +116,8 @@ function isEntry(value: unknown): value is DictionaryEntry {
         safeLink(s.licenseUrl) &&
         (s.attribution === undefined || typeof s.attribution === "string"),
     ) &&
-    (e.pronunciation === undefined ||
-      (e.pronunciation !== null &&
-        typeof e.pronunciation === "object" &&
-        [e.pronunciation.kana, e.pronunciation.audioText].every(
-          (v) => v === undefined || typeof v === "string",
-        ))) &&
-    (e.match === undefined ||
-      (e.match !== null &&
-        ["inflection", "prefix", "partial"].includes(e.match.kind) &&
-        typeof e.match.query === "string"))
+    pronunciationOk(e.pronunciation) &&
+    matchOk(e.match)
   );
 }
 export function exportWordbook(words: SavedWord[]): string {
