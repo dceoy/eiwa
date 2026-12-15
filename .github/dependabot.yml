@@ -23,3 +23,9 @@ updates:
       npm-dependencies:
         patterns:
           - '*'
+    # Preact 11.3.0 deterministically fails e2e in CI (Translate button
+    # stays disabled after input; dictionary entry not rendered on
+    # history lookup). Re-enable once a fixed 11.3.x/11.4+ is verified.
+    ignore:
+      - dependency-name: "preact"
+        versions: ["11.3.0"]
