@@ -36,8 +36,8 @@
     "preact": "11.2.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
-    "@cloudflare/workers-types": "5.20261209.1",
+    "@biomejs/biome": "2.6.11",
+    "@cloudflare/workers-types": "5.20261211.1",
     "@mlc-ai/web-llm": "0.2.89",
     "@playwright/test": "1.66.0",
     "@preact/preset-vite": "2.10.6",
@@ -46,13 +46,13 @@
     "@types/node": "26.6.12",
     "happy-dom": "21.0.4",
     "markdownlint-cli2": "0.24.2",
-    "oxfmt": "0.82.0",
-    "oxlint": "1.97.0",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.0.2009",
     "saxes": "6.0.0",
-    "tsx": "4.23.15",
+    "tsx": "4.23.16",
     "typescript": "7.0.2",
-    "vite": "8.4.2",
+    "vite": "8.4.3",
     "vite-plugin-pwa": "2.0.0",
     "vitest": "5.1.2",
     "wrangler": "4.173.1"
